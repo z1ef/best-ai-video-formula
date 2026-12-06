@@ -29,6 +29,10 @@ CARRYOVER: last frame of N = first frame of N+1; same seed, sheet, voice, LUT. Q
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
+    # Why the assert: the competition gate accepts only 1-1000 chars, and
+    # the formula text is fixed — if a later edit ever pushes it past the
+    # gate the entry would silently score zero, so fail loudly instead.
+    assert 1 <= len(ENTRY) <= 1000, f"formula is {len(ENTRY)} chars, gate is 1-1000"
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
